@@ -1,19 +1,86 @@
 /* Project-level overrides. Loaded after theme CSS by themes/curriculum-hugo-theme/layouts/_default/baseof.html. */
 
 /* Theme defines --content-width: 46em (~736px), which squeezes the embedded
-   Trinket iframes. Widen to a fluid clamp: at least 46em, up to 1400px,
-   capped at 95vw so we leave a small breathing margin on huge displays. */
+   editors. Widen to a fluid clamp: at least 46em, up to 1400px, capped at
+   95vw so we leave a small breathing margin on huge displays. */
 :root {
   --content-width: clamp(46em, 95vw, 1400px);
 }
 
-/* Trinket iframe wrapper — let it fill the content area horizontally. */
-.iframe-container {
-  width: 100%;
-  max-width: 100%;
-  margin: 1rem 0;
+/* ---- In-browser Python editor + runner (Brython) ---- */
+
+.pyeditor {
+  margin: 1.25rem 0;
+  padding: 0.6rem;
+  border: 1px solid var(--color-background-border, #d0d0d8);
+  border-radius: 8px;
+  background: var(--color-code-background, #f6f6f8);
 }
-.iframe-container iframe {
+
+.pyeditor .CodeMirror {
+  height: auto;
+  border: 1px solid var(--color-background-border, #d0d0d8);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  background: #fff;
+}
+
+.pyeditor-toolbar {
+  margin: 0.5rem 0;
+}
+
+.pyeditor-run {
+  padding: 0.35rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-brand-primary, #2b6cb0);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pyeditor-run:hover { filter: brightness(1.08); }
+.pyeditor-run:active { transform: translateY(1px); }
+
+/* Turtle output. viewBox is injected at run time so the SVG scales down to
+   fit narrow screens without distortion. Hidden until something is drawn. */
+.pyeditor-turtle {
+  margin-top: 0.5rem;
+  overflow-x: auto;
+}
+.pyeditor-turtle:empty { display: none; }
+.pyeditor-turtle svg {
   display: block;
   max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-background-border, #e2e2ee);
+  background: #fff;
+}
+
+/* print() output */
+.pyeditor-console {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 4px;
+  background: #1a202c;
+  color: #e2e8f0;
+  font: 0.85rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.pyeditor-console:empty { display: none; }
+
+/* Error traceback (revealed by the runner only when an exception occurs) */
+.pyeditor-traceback {
+  display: none;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #feb2b2;
+  border-radius: 4px;
+  background: #fff5f5;
+  color: #c53030;
+  font: 0.85rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
