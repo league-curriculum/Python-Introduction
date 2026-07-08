@@ -1,0 +1,36 @@
+{{- /*
+  In-browser Python GUI/app editor (Brython + CodeMirror).
+
+  Like the `trinket` shortcode, but instead of a turtle canvas the student's
+  code gets a DOM surface named `screen` to build a user interface on
+  (buttons, inputs, etc.) using browser.html.
+
+  Usage:
+    {{< pyapp >}}
+    from browser import html
+
+    def clicked(event):
+        message.text = "Hello!"
+
+    button = html.BUTTON("Say hi")
+    button.bind("click", clicked)
+    message = html.H2("")
+    screen <= button
+    screen <= message
+    {{< /pyapp >}}
+
+  The shared Brython runtime is emitted once per page by the pyeditor-runtime
+  partial (same one the turtle editor uses).
+*/ -}}
+{{- $code := trim .Inner "\n" -}}
+{{- $ord := .Ordinal -}}
+<div class="pyeditor" id="pyed-{{ $ord }}" data-kind="app">
+  <textarea class="pyeditor-code" data-ord="{{ $ord }}">{{ $code }}</textarea>
+  <div class="pyeditor-toolbar">
+    <button type="button" class="pyeditor-run" data-ord="{{ $ord }}" aria-label="Run the code">&#9654;&nbsp;Run</button>
+  </div>
+  <div class="pyeditor-app" id="app-{{ $ord }}"></div>
+  <pre class="pyeditor-console" id="console-{{ $ord }}"></pre>
+  <pre class="pyeditor-traceback" id="tb-{{ $ord }}"></pre>
+</div>
+{{- partial "pyeditor-runtime.html" .Page -}}

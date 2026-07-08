@@ -1,11 +1,10 @@
 {{- /*
-  In-browser Python editor + runner (Brython + CodeMirror).
+  In-browser Python turtle editor (Brython + CodeMirror).
 
   Replaces the legacy Trinket iframe. The shortcode name is kept as "trinket"
-  so all existing call sites work unchanged. Each embed is an editable
-  CodeMirror editor + a Run button + a turtle canvas + a print/traceback
-  console; code runs client-side via Brython (vendored under static/vendor,
-  so it works offline with no third-party service).
+  so all existing call sites work unchanged. Each embed is an editable editor +
+  a Run button + a turtle canvas + a print/traceback console; code runs
+  client-side via Brython (vendored, so it works offline).
 
   Usage (unchanged):
     {{< trinket >}}
@@ -15,18 +14,17 @@
     {{< /trinket >}}
 
   Params (optional):
-    width   turtle canvas width in px.  Default 480. (was the iframe width)
-    height  turtle canvas height in px. Default 400. (was the iframe height)
-    type    accepted and ignored (legacy Trinket embed type).
+    width   turtle canvas width in px.  Default 480.
+    height  turtle canvas height in px. Default 400.
 
-  The runtime + editor assets and the shared Brython runner are emitted once
-  per page, guarded by .Page.Store, the first time this shortcode appears.
+  Shared runtime (Brython + editor + runner) is emitted once per page by the
+  pyeditor-runtime partial.
 */ -}}
 {{- $code := trim .Inner "\n" -}}
 {{- $ord := .Ordinal -}}
 {{- $canvw := .Get "width" | default "480" -}}
 {{- $canvh := .Get "height" | default "400" -}}
-<div class="pyeditor" id="pyed-{{ $ord }}" data-canvw="{{ $canvw }}" data-canvh="{{ $canvh }}">
+<div class="pyeditor" id="pyed-{{ $ord }}" data-kind="turtle" data-canvw="{{ $canvw }}" data-canvh="{{ $canvh }}">
   <textarea class="pyeditor-code" data-ord="{{ $ord }}">{{ $code }}</textarea>
   <div class="pyeditor-toolbar">
     <button type="button" class="pyeditor-run" data-ord="{{ $ord }}" aria-label="Run the code">&#9654;&nbsp;Run</button>
@@ -35,105 +33,4 @@
   <pre class="pyeditor-console" id="console-{{ $ord }}"></pre>
   <pre class="pyeditor-traceback" id="tb-{{ $ord }}"></pre>
 </div>
-{{- if not (.Page.Store.Get "curikPyeditorLoaded") -}}
-{{- .Page.Store.Set "curikPyeditorLoaded" true -}}
-<link rel="stylesheet" href="{{ "vendor/codemirror/codemirror.min.css" | relURL }}">
-<script defer src="{{ "vendor/codemirror/codemirror.min.js" | relURL }}"></script>
-<script defer src="{{ "vendor/codemirror/python.min.js" | relURL }}"></script>
-<script defer src="{{ "vendor/brython/brython.min.js" | relURL }}"></script>
-<script defer src="{{ "vendor/brython/brython_stdlib.min.js" | relURL }}"></script>
-<script type="text/python" id="pyeditor-runner">
-from browser import document, window
-import sys, traceback, turtle
-
-class _Console:
-    def __init__(self, elt):
-        self.elt = elt
-    def write(self, data):
-        self.elt.text += str(data)
-    def flush(self):
-        pass
-
-def _dims(host):
-    try:
-        w = int(host.attrs['data-canvw'])
-    except Exception:
-        w = 480
-    try:
-        h = int(host.attrs['data-canvh'])
-    except Exception:
-        h = 400
-    return w, h
-
-def reset_turtle(ord, w, h):
-    # Clear this embed's old drawing so its <svg id> frees up (show_scene only
-    # re-attaches when the id is absent), reset the module-level anonymous
-    # turtle, and point the shared turtle singleton at THIS embed's canvas.
-    wrapper = document['turtle-div-' + ord]
-    wrapper.clear()
-    turtle.Turtle._pen = None
-    turtle.set_defaults(turtle_canvas_wrapper=wrapper,
-                        turtle_canvas_id='turtle-canvas-' + ord,
-                        canvwidth=w, canvheight=h, mode='standard')
-
-def run(ord):
-    host = document['pyed-' + ord]
-    editor = window.pyeditors[ord]
-    code = editor.getValue()
-    console = document['console-' + ord]
-    tb = document['tb-' + ord]
-    console.text = ''
-    tb.text = ''
-    tb.style.display = 'none'
-    w, h = _dims(host)
-    use_turtle = 'turtle' in code
-    if use_turtle:
-        reset_turtle(ord, w, h)
-    else:
-        document['turtle-div-' + ord].clear()
-    old_out, old_err = sys.stdout, sys.stderr
-    sys.stdout = _Console(console)
-    sys.stderr = sys.stdout
-    try:
-        exec(code, {})
-    except Exception:
-        tb.text = traceback.format_exc()
-        tb.style.display = 'block'
-    else:
-        if use_turtle:
-            try:
-                turtle.done()
-                # Brython chains the drawing animation through global SMIL ids
-                # ("animation_frameN", reset to 0 per drawing). With several
-                # turtles on one page those ids collide and every embed after
-                # the first stops animating. Namespace this embed's ids so each
-                # canvas animates on an independent timeline. Also inject a
-                # viewBox so wide canvases scale down responsively on tablets.
-                wrapper = document['turtle-div-' + ord]
-                wrapper.html = wrapper.html.replace('animation_frame', 'af' + ord + 'x')
-                svg = document['turtle-canvas-' + ord]
-                svg.setAttribute('viewBox', '0 0 %s %s' % (w, h))
-            except Exception:
-                pass
-    finally:
-        sys.stdout = old_out
-        sys.stderr = old_err
-
-def _on_click(ev):
-    run(ev.currentTarget.attrs['data-ord'])
-
-for _btn in document.select('.pyeditor-run'):
-    _btn.bind('click', _on_click)
-</script>
-<script>
-window.addEventListener('DOMContentLoaded', function () {
-  window.pyeditors = {};
-  document.querySelectorAll('textarea.pyeditor-code').forEach(function (ta) {
-    window.pyeditors[ta.getAttribute('data-ord')] = CodeMirror.fromTextArea(ta, {
-      mode: 'python', lineNumbers: true, indentUnit: 4, viewportMargin: Infinity
-    });
-  });
-  brython();
-});
-</script>
-{{- end -}}
+{{- partial "pyeditor-runtime.html" .Page -}}

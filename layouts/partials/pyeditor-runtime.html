@@ -1,0 +1,116 @@
+{{- /*
+  Shared in-browser Python runtime for the editor shortcodes (turtle + app).
+
+  Emitted once per page, guarded by .Store. Both `trinket` (turtle graphics)
+  and `pyapp` (DOM / GUI apps) shortcodes include this partial; each embed
+  declares its kind via data-kind and the single runner below branches on it.
+
+  Called as: {{ partial "pyeditor-runtime.html" .Page }}
+*/ -}}
+{{- if not (.Store.Get "curikPyeditorLoaded") -}}
+{{- .Store.Set "curikPyeditorLoaded" true -}}
+<link rel="stylesheet" href="{{ "vendor/codemirror/codemirror.min.css" | relURL }}">
+<script defer src="{{ "vendor/codemirror/codemirror.min.js" | relURL }}"></script>
+<script defer src="{{ "vendor/codemirror/python.min.js" | relURL }}"></script>
+<script defer src="{{ "vendor/brython/brython.min.js" | relURL }}"></script>
+<script defer src="{{ "vendor/brython/brython_stdlib.min.js" | relURL }}"></script>
+<script type="text/python" id="pyeditor-runner">
+from browser import document, window
+import sys, traceback, turtle
+
+class _Console:
+    def __init__(self, elt):
+        self.elt = elt
+    def write(self, data):
+        self.elt.text += str(data)
+    def flush(self):
+        pass
+
+def _dims(host):
+    try:
+        w = int(host.attrs['data-canvw'])
+    except Exception:
+        w = 480
+    try:
+        h = int(host.attrs['data-canvh'])
+    except Exception:
+        h = 400
+    return w, h
+
+def reset_turtle(ord, w, h):
+    # Clear this embed's old drawing so its <svg id> frees up, reset the
+    # module-level anonymous turtle, and point the turtle singleton here.
+    wrapper = document['turtle-div-' + ord]
+    wrapper.clear()
+    turtle.Turtle._pen = None
+    turtle.set_defaults(turtle_canvas_wrapper=wrapper,
+                        turtle_canvas_id='turtle-canvas-' + ord,
+                        canvwidth=w, canvheight=h, mode='standard')
+
+def run(ord):
+    host = document['pyed-' + ord]
+    kind = host.getAttribute('data-kind') or 'turtle'
+    code = window.pyeditors[ord].getValue()
+    console = document['console-' + ord]
+    tb = document['tb-' + ord]
+    console.text = ''
+    tb.text = ''
+    tb.style.display = 'none'
+
+    ns = {}
+    use_turtle = False
+    w = h = 0
+    if kind == 'app':
+        # Give the student's code a scoped surface to build UI on: `screen`.
+        app = document['app-' + ord]
+        app.clear()
+        ns = {'screen': app}
+    else:
+        w, h = _dims(host)
+        use_turtle = 'turtle' in code
+        if use_turtle:
+            reset_turtle(ord, w, h)
+        else:
+            document['turtle-div-' + ord].clear()
+
+    old_out, old_err = sys.stdout, sys.stderr
+    sys.stdout = _Console(console)
+    sys.stderr = sys.stdout
+    try:
+        exec(code, ns)
+    except Exception:
+        tb.text = traceback.format_exc()
+        tb.style.display = 'block'
+    else:
+        if use_turtle:
+            try:
+                turtle.done()
+                # Namespace this embed's SMIL animation ids so multiple turtles
+                # on one page animate independently, then make the svg responsive.
+                wrapper = document['turtle-div-' + ord]
+                wrapper.html = wrapper.html.replace('animation_frame', 'af' + ord + 'x')
+                document['turtle-canvas-' + ord].setAttribute('viewBox', '0 0 %s %s' % (w, h))
+            except Exception:
+                pass
+    finally:
+        sys.stdout = old_out
+        sys.stderr = old_err
+
+def _on_click(ev):
+    run(ev.currentTarget.attrs['data-ord'])
+
+for _btn in document.select('.pyeditor-run'):
+    _btn.bind('click', _on_click)
+</script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  window.pyeditors = {};
+  document.querySelectorAll('textarea.pyeditor-code').forEach(function (ta) {
+    window.pyeditors[ta.getAttribute('data-ord')] = CodeMirror.fromTextArea(ta, {
+      mode: 'python', lineNumbers: true, indentUnit: 4, viewportMargin: Infinity
+    });
+  });
+  brython();
+});
+</script>
+{{- end -}}
