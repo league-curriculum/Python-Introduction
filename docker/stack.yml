@@ -1,0 +1,33 @@
+# Docker Swarm stack for the Introduction to Python preview site.
+#
+# Published at https://intropy.jtlapp.net via caddy-docker-proxy: the Caddy
+# service reads the `caddy` deploy labels below and provisions TLS + routing
+# automatically. The service joins the shared external `caddy` overlay network.
+#
+# The image is built locally on the swarm manager (see docker/README.md), so
+# the service is pinned to the manager node where that image exists.
+
+version: "3.9"
+
+services:
+  web:
+    image: intropy-brython:latest
+    networks:
+      - caddy
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      labels:
+        caddy: intropy.jtlapp.net
+        caddy.reverse_proxy: "{{upstreams 80}}"
+      restart_policy:
+        condition: any
+        delay: 5s
+      update_config:
+        order: start-first
+
+networks:
+  caddy:
+    external: true

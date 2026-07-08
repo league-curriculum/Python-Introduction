@@ -1,0 +1,12 @@
+# Keep the Docker build context small (it is streamed to the remote swarm
+# engine over SSH). The Hugo build only needs the source tree, not VCS
+# history or previous build output.
+.git
+.github
+public/
+resources/
+.hugo_build.lock
+.venv
+docs/build
+**/.DS_Store
+node_modules
