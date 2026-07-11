@@ -4,8 +4,6 @@ title: 'Drawing Houses'
 uid: 81JBY0xE
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Practice writing and calling functions that take parameters by making 
 the turtle draw a row of houses.

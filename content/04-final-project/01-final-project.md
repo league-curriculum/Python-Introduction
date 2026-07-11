@@ -4,8 +4,6 @@ title: 'Final Project'
 uid: 8YGp3Lm5
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 For your final project, remember the important lesson you learned from "Tina's Secrets":
 

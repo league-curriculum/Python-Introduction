@@ -4,8 +4,6 @@ title: 'Loops for Easy Squares'
 uid: lmumwxNV
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Here is how some students solve the last exercise, using variables to draw a square. 
 

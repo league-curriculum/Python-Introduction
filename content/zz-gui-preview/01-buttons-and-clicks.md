@@ -3,21 +3,19 @@ weight: 10
 title: 'Buttons and Clicks'
 ---
 
-## Student Content
-
 So far, Tina the turtle has drawn pictures for us. Now let's build something you
 can **click**! In Brython you can make buttons, boxes, and text — right here in
 the browser, using the same editor.
 
 Two new ideas:
 
-- **`screen`** is your space to put things. Whatever you add to `screen` shows
-  up in the box below your code.
+- **`screen`** is your space to put things. You add a piece with
+  `screen.add(piece)`, and it appears in the box below your code.
 - **`from browser import html`** gives you the pieces to build with, like
   `html.BUTTON("...")` and `html.H2("...")`.
 
-You add a piece to the screen with `screen <= piece`, and you make a button
-*do* something with `button.bind("click", ...)`.
+You make a button *do* something with `button.bind("click", ...)` — that tells
+Python which function to run each time the button is clicked.
 
 ### A button that says hi
 
@@ -34,8 +32,8 @@ def say_hi(event):
 button = html.BUTTON("Say hi")
 button.bind("click", say_hi)
 
-screen <= button
-screen <= message
+screen.add(button)
+screen.add(message)
 {{< /pyapp >}}
 
 Every time you click, Python runs your `say_hi` function. Try changing the
@@ -59,8 +57,8 @@ def clicked(event):
 button = html.BUTTON("Click me!")
 button.bind("click", clicked)
 
-screen <= label
-screen <= button
+screen.add(label)
+screen.add(button)
 {{< /pyapp >}}
 
 ### Ask the user a question
@@ -81,10 +79,12 @@ def greet(event):
 button = html.BUTTON("Greet me")
 button.bind("click", greet)
 
-screen <= box
-screen <= button
-screen <= greeting
+screen.add(box)
+screen.add(button)
+screen.add(greeting)
 {{< /pyapp >}}
+
+You can also add several pieces in one line: `screen.add(box, button, greeting)`.
 
 ### Roll the dice 🎲
 
@@ -102,10 +102,9 @@ def roll(event):
 button = html.BUTTON("Roll the dice")
 button.bind("click", roll)
 
-screen <= result
-screen <= button
+screen.add(result, button)
 {{< /pyapp >}}
 
-That's the whole idea: build a piece, add it to `screen`, and make it react to
-clicks. From here you could build a quiz, a calculator, or a little game — all
-in the browser, no extra tools needed.
+That's the whole idea: build a piece, add it to the screen with `screen.add(...)`,
+and make it react to clicks. From here you could build a quiz, a calculator, or a
+little game — all in the browser, no extra tools needed.

@@ -4,8 +4,6 @@ title: 'First Look at Lists'
 uid: 4wAjSRG5
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Like we said before, a list is a lot like a list that you already know about, like a grocery list:
 

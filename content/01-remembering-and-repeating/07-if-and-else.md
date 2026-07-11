@@ -4,8 +4,6 @@ title: 'Making Choices with If and Else'
 uid: X7MLqme7
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 All programming languages have a way of making choices, doing one thing or
 the other. In Python we can make choices with `if`, `elif` and `else`. Here is

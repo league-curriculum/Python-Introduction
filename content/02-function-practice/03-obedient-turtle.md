@@ -4,8 +4,6 @@ title: 'Obedient Turtle'
 uid: eL8LGEcg
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Make an obedient turtle that will obey commands to draw shapes.
 

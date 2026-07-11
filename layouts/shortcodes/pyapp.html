@@ -15,10 +15,12 @@
     button = html.BUTTON("Say hi")
     button.bind("click", clicked)
     message = html.H2("")
-    screen <= button
-    screen <= message
+    screen.add(button)
+    screen.add(message)
     {{< /pyapp >}}
 
+  The student's code gets a `screen` object with screen.add(widget) (varargs);
+  it wraps the app div so Brython's `<=` append operator stays out of lessons.
   The shared Brython runtime is emitted once per page by the pyeditor-runtime
   partial (same one the turtle editor uses).
 */ -}}

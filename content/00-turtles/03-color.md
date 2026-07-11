@@ -4,8 +4,6 @@ title: 'Colors'
 uid: hoMRN9Qf
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Tina can change into lots of colors!  We can tell her to change into blue by typing `tina.color("blue")`.  
 

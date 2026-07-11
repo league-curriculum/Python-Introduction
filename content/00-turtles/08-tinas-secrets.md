@@ -4,8 +4,6 @@ title: "Tina's Secrets"
 uid: XCoDy2Pf
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 You might think you know a lot about Tina, but Tina actually has a lot of
 secrets. However, they are not very secret, because someone wrote them all down, in
@@ -36,6 +34,7 @@ tina.shape('turtle')
 #
 # Draw a hexagon
 #
+tina.goto(0,-80)
 tina.pendown()
 tina.begin_fill()
 tina.color('green')
@@ -142,123 +141,6 @@ for x in range(-200,200,10):
   tina.forward(10) # Tina moves toward Tony
 {{< /trinket >}}
 
-## Clicks and Keys
-
-
-You can use the `.onclick()` function to make Tina do something when you click on the screen. You can also use the `.onkey()` function to make Tina do something when you press a key.
-
-Here is a program that makes Tina move towards the place you click on the screen:
-
-{{< trinket >}}
-import turtle
-
-# First, make Tina
-tina = turtle.Turtle()
-tina.shape('turtle')
-
-# Set up the screen
-screen = turtle.Screen()
-
-# Define the function that moves Tina towards the click
-def move_tina(x, y):
-    tina.setheading(tina.towards(x, y))
-    tina.goto(x, y)
-
-# Bind the click event to the move_tina function
-screen.onclick(move_tina)
-{{< /trinket >}}
-
-Here is an example of using `.onkey()` to make Tina move with the arrow keys:
-
-
-{{< trinket >}}
-import turtle
-
-# First, make Tina
-tina = turtle.Turtle()
-tina.shape('turtle')
-
-# Set up the screen
-screen = turtle.Screen()
-
-# Define functions to move Tina in different directions
-def move_up():
-    tina.setheading(90)
-    tina.forward(20)
-
-def move_down():
-    tina.setheading(270)
-    tina.forward(20)
-
-def move_left():
-    tina.setheading(180)
-    tina.forward(20)
-
-def move_right():
-    tina.setheading(0)
-    tina.forward(20)
-
-# Bind the arrow keys to the movement functions
-screen.listen()
-screen.onkey(move_up, "Up")
-screen.onkey(move_down, "Down")
-screen.onkey(move_left, "Left")
-screen.onkey(move_right, "Right")
-{{< /trinket >}}
-
-### Run Away from Tony!
-
-This program will make Tony follow Tina around the screen. You can use the arrow
-keys to move Tina, and Tony will try to follow her. The left and right
-arrows will turn Tina, and the up arrow will make her move forward. The down
-arrow will make her turn around.
-
-{{< trinket >}}
-import turtle
-
-# First, make Tina
-tina = turtle.Turtle()
-tina.shape('turtle')
-tina.speed(9)
-
-# Now, make Tony
-tony = turtle.Turtle()
-tony.shape('triangle')
-tony.color('red')
-
-# Set up the screen
-screen = turtle.Screen()
-
-# Define functions to control Tina
-def move_forward():
-    tina.forward(20)
-
-def turn_left():
-    tina.left(10)
-
-def turn_right():
-    tina.right(10)
-
-def turn_around():
-    tina.right(180)
-
-# Function to move Tony towards Tina continuously
-def move_tony():
-    tony.setheading(tony.towards(tina.xcor(), tina.ycor()))
-    tony.forward(5)
-    # Call this function again after 100 milliseconds to keep Tony moving
-    screen.ontimer(move_tony, 100)
-
-# Start Tony's movement
-move_tony()
-
-# Bind the arrow keys to the movement functions
-screen.listen()
-screen.onkey(move_forward, "Up")
-screen.onkey(turn_left, "Left")
-screen.onkey(turn_right, "Right")
-screen.onkey(turn_around, "Down")
-{{< /trinket >}}
 <!-- curik:body:end -->
 
 {{< instructor-guide >}}
@@ -266,3 +148,4 @@ screen.onkey(turn_around, "Down")
 Instructor guide content goes here.
 
 {{< /instructor-guide >}}
+ there's a whole lot of our programs that are running off the top of the screen, and that's because the previous model had the screen in the editors side by side. Can we try that? Let's split the width of the screen half editor, half screen, and then make it, I think, 600 high, so we need to make our screen at least 600 high. Let's try that. 

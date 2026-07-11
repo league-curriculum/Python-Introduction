@@ -4,8 +4,6 @@ title: 'Functions'
 uid: 84HGBTa5
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 A function is like a recipe, a series of steps that the computer will follow.
 But we've been giving the computer steps to follow all along! What is different

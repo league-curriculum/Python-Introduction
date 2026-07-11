@@ -4,8 +4,6 @@ title: 'Iterating over Iterables'
 uid: ElLj6SDw
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Here is the first simple list that you learned about earlier. 
 

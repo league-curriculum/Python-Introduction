@@ -26,6 +26,25 @@ class _Console:
     def flush(self):
         pass
 
+class _Screen:
+    """The surface a `pyapp` lesson builds its interface on. Students call
+    screen.add(widget) to place a widget (button, input, text, ...) on the
+    page; several can be added at once. This keeps Brython's append operator
+    out of the student-facing code.
+
+    Note: the append uses element.__le__(w) instead of the append operator,
+    because Go html/template escapes a bare less-than character inside this
+    script element, which would corrupt the runner. Keep this block free of
+    the less-than symbol entirely."""
+    def __init__(self, element):
+        self._element = element
+    def add(self, *widgets):
+        for w in widgets:
+            self._element.__le__(w)
+        return widgets[0] if len(widgets) == 1 else None
+    def clear(self):
+        self._element.clear()
+
 def _dims(host):
     try:
         w = int(host.attrs['data-canvw'])
@@ -34,7 +53,14 @@ def _dims(host):
     try:
         h = int(host.attrs['data-canvh'])
     except Exception:
-        h = 400
+        h = 600
+    # Floor the drawing surface at 600px tall. In standard mode the origin is
+    # the canvas center, so a 400px canvas only reaches y=200 and turtles that
+    # draw upward run off the top; 600px gives 300 of room each way.
+    # NB: use max() here, never a less-than comparison. A bare less-than sign
+    # in this script gets HTML-escaped by Go's html/template and corrupts the
+    # runner (same reason _Screen.add avoids the append operator).
+    h = max(h, 600)
     return w, h
 
 def reset_turtle(ord, w, h):
@@ -61,10 +87,11 @@ def run(ord):
     use_turtle = False
     w = h = 0
     if kind == 'app':
-        # Give the student's code a scoped surface to build UI on: `screen`.
+        # Give the student's code a scoped surface to build UI on: `screen`,
+        # with a friendly screen.add(...) instead of Brython's `<=` operator.
         app = document['app-' + ord]
         app.clear()
-        ns = {'screen': app}
+        ns = {'screen': _Screen(app)}
     else:
         w, h = _dims(host)
         use_turtle = 'turtle' in code

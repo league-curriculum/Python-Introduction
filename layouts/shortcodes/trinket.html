@@ -15,7 +15,8 @@
 
   Params (optional):
     width   turtle canvas width in px.  Default 480.
-    height  turtle canvas height in px. Default 400.
+    height  turtle canvas height in px. Default 600 (floored at 600 by the
+            runtime so turtles drawing above center don't run off the top).
 
   Shared runtime (Brython + editor + runner) is emitted once per page by the
   pyeditor-runtime partial.
@@ -23,14 +24,16 @@
 {{- $code := trim .Inner "\n" -}}
 {{- $ord := .Ordinal -}}
 {{- $canvw := .Get "width" | default "480" -}}
-{{- $canvh := .Get "height" | default "400" -}}
+{{- $canvh := .Get "height" | default "600" -}}
 <div class="pyeditor" id="pyed-{{ $ord }}" data-kind="turtle" data-canvw="{{ $canvw }}" data-canvh="{{ $canvh }}">
-  <textarea class="pyeditor-code" data-ord="{{ $ord }}">{{ $code }}</textarea>
-  <div class="pyeditor-toolbar">
-    <button type="button" class="pyeditor-run" data-ord="{{ $ord }}" aria-label="Run the code">&#9654;&nbsp;Run</button>
+  <div class="pyeditor-main">
+    <textarea class="pyeditor-code" data-ord="{{ $ord }}">{{ $code }}</textarea>
+    <div class="pyeditor-toolbar">
+      <button type="button" class="pyeditor-run" data-ord="{{ $ord }}" aria-label="Run the code">&#9654;&nbsp;Run</button>
+    </div>
+    <pre class="pyeditor-console" id="console-{{ $ord }}"></pre>
+    <pre class="pyeditor-traceback" id="tb-{{ $ord }}"></pre>
   </div>
   <div class="pyeditor-turtle" id="turtle-div-{{ $ord }}"></div>
-  <pre class="pyeditor-console" id="console-{{ $ord }}"></pre>
-  <pre class="pyeditor-traceback" id="tb-{{ $ord }}"></pre>
 </div>
 {{- partial "pyeditor-runtime.html" .Page -}}

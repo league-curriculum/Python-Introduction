@@ -4,8 +4,6 @@ title: 'Unpacking Tuples'
 uid: gZQFw5JJ
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Python has a neat feature called "Unpacking". You can assign a list to multiple
 variables at once!

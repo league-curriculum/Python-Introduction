@@ -4,8 +4,6 @@ title: "Tina's Grid"
 uid: 6bNLpSZd
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Tina's world is a grid of squares like the one we sometimes use to graph in Algebra and Geometry. 
 

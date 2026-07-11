@@ -4,8 +4,6 @@ title: 'Variables Loops and Lists'
 uid: iPwsX6bI
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 ## Remembering with Variables
 

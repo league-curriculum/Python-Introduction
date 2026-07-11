@@ -4,8 +4,6 @@ title: 'Going in Circles'
 uid: GWCQRYzL
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Tina can make circles of different sizes.  Circles make it easy to make funny faces:
 

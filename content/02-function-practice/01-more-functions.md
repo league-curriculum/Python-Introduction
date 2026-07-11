@@ -4,8 +4,6 @@ title: 'More Functions'
 uid: xMhiQAQi
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Functions allow code to be executed without copying and pasting the same code
 in multiple places. Using functions means writing less code (and therefore

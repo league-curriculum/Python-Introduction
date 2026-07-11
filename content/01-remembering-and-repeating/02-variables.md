@@ -4,8 +4,6 @@ title: 'Variables'
 uid: TXGyiCsz
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 A variable is a way to store information, like a box where you can put
 something for using later. Variables have names, which is like a label on the

@@ -4,8 +4,6 @@ title: 'Happy Pet'
 uid: wbA3WxaO
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Write functions to represent the activities that will make the user's pet happy.
 

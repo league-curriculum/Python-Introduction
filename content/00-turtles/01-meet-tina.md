@@ -4,8 +4,6 @@ title: 'Meet Tina'
 uid: JGHOaYHd
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Tina is a Turtle that you control with code.  Press run to see what this program does, and see if you can figure out what line tells Tina to say,`"Why, hello there!"`
 

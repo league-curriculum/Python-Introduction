@@ -4,8 +4,6 @@ title: 'Crazy Shapes'
 uid: yniwCtv3
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 Here is the program we created to make squares with loops. Try modifying this 
 program to make other shapes. Try some of these things:

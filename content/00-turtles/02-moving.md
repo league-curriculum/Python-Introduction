@@ -4,8 +4,6 @@ title: 'Moving'
 uid: 5XXM6Rz5
 ---
 
-## Student Content
-
 <!-- curik:body:start -->
 As we saw in the last example, Tina can move!  When she moves, she draws a line.  She can move `forward` and `backward` and turn `right` or `left` a certain number of degrees.
 
